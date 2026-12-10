@@ -24,6 +24,30 @@
           "value": "确定两量子比特 CHSH 纠缠见证量在每个共同校准误差上界下的可分态精确阈值，并证明该阈值可以达到。"
         }
       },
+      "review": {
+        "boundary_cases": "The closed tolerance interval includes zero and one. The lower formula includes the cutoff, where its value is two, and the constant branch covers larger tolerances.",
+        "correspondence": {
+          "conclusion": "For each tolerance the source’s piecewise candidate is a greatest element of the set of feasible signed CHSH expectations.",
+          "correspondence": "Each matrix and inequality is explicit in Target.lean. The trace expands to (B3), the value reproduces (6) and (B6), and IsGreatest gives both optimality and attainment.",
+          "definitions": "The Pauli matrices fix the calibration targets, the binary predicate specifies two-outcome POVMs, and the real convex hull of product density matrices gives the separable state space.",
+          "hypotheses": "A common real tolerance in the closed unit interval gives all four lower trace constraints from (B1) and (B2) for Hermitian qubit contractions.",
+          "reviewer": "site-review-sAVGwkUebDy1riWv9t2tYXKay_jVTkW3VM-rFojeR70",
+          "scope": "The target covers the entire original two-qubit CHSH conjecture for a common upper error bound. The independent witness and dimension questions in the paper have their own coordinates.",
+          "source_statement": "Morelli, Yamasaki, Huber and Tavakoli, arXiv:2202.13131v2, page 2 CHSH paragraph and Eq. (6), with the feasible model of Appendix B on page 6."
+        },
+        "dependencies": "The correspondence uses the paper’s binary fidelity model in (2) through (4) and the specialized Appendix B. The frozen statement uses Mathlib matrix, real convex hull and order definitions.",
+        "domains": "Scalars epsilon and w are real. The lab observables and local density matrices are complex two-by-two matrices, and the joint state acts on the tensor product of the two qubit spaces.",
+        "evidence": {
+          "audit_sha256": "a731c34869140c757d0b99d7ae27ef27b0275aa56b7e7aed56fd06d0f6cfc7f1",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c955eba2f61ad11f9d8b63e1627153cf1ad3149d865376cc8927db3d46f4cec1"
+        },
+        "nonvacuity": "Every tolerance permits the ideal Pauli tuple with a product density matrix, and the greatest-element assertion explicitly requires a feasible tuple realizing the candidate.",
+        "preparer": "site-publication-52c4cab3ff7416122dc990a51ecc889d073065a7",
+        "reviewer": "site-review-sAVGwkUebDy1riWv9t2tYXKay_jVTkW3VM-rFojeR70",
+        "source_sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9",
+        "target_digest": "fcf66259048c01fe74aa8f06d2ce7779a167b39c8d112d0a8b6c5c77cb8b9e0f"
+      },
       "source": {
         "authors": [
           "Simon Morelli",
@@ -37,7 +61,7 @@
         "revision": "52c4cab3ff7416122dc990a51ecc889d073065a7",
         "sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fcf66259048c01fe74aa8f06d2ce7779a167b39c8d112d0a8b6c5c77cb8b9e0f"
     }
   }
