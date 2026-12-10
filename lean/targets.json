@@ -9,5 +9,36 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-210825-315A-SharpSeparableCHSHBoundUnderImpreciseQubitMeasurements",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For every common inaccuracy bound $\\varepsilon\\in[0,1]$, show that the greatest value of $W(\\rho;A_1,A_2,B_1,B_2)$ over separable two-qubit states and admissible observables is $V(\\varepsilon)$, where\n\n$$\n\\begin{aligned}\n\\varepsilon_0 &= \\tfrac12-\\tfrac{1}{2\\sqrt2},\\\\\nV(\\varepsilon)&=\n\\begin{cases}\n4(1-2\\varepsilon)\\sqrt{\\varepsilon(1-\\varepsilon)}\n+\\sqrt{2-16\\varepsilon(1-\\varepsilon)(1-2\\varepsilon)^2}, & \\varepsilon\\le \\varepsilon_0,\\\\\n2, & \\varepsilon>\\varepsilon_0.\n\\end{cases}\n\\end{aligned}\n$$\n\nThus every feasible choice gives a value at most $V(\\varepsilon)$, and for each $\\varepsilon$ there is a feasible choice attaining it.",
+          "title": "Sharp separable CHSH bound under imprecise qubit measurements",
+          "value": "Determine the exact separable threshold for the two-qubit CHSH entanglement witness at every common calibration tolerance, including attainment of the threshold."
+        },
+        "zh": {
+          "statement": "设四个测量共用不精确度上界 $\\varepsilon\\in[0,1]$。证明对每个这样的 $\\varepsilon$，在所有可分的两量子比特态和满足校准条件的观测量上，$W(\\rho;A_1,A_2,B_1,B_2)$ 的最大值为 $V(\\varepsilon)$，其中\n\n$$\n\\begin{aligned}\n\\varepsilon_0 &= \\tfrac12-\\tfrac{1}{2\\sqrt2},\\\\\nV(\\varepsilon)&=\n\\begin{cases}\n4(1-2\\varepsilon)\\sqrt{\\varepsilon(1-\\varepsilon)}\n+\\sqrt{2-16\\varepsilon(1-\\varepsilon)(1-2\\varepsilon)^2}, & \\varepsilon\\le \\varepsilon_0,\\\\\n2, & \\varepsilon>\\varepsilon_0.\n\\end{cases}\n\\end{aligned}\n$$\n\n也就是说，每组可行选择的见证值均不超过 $V(\\varepsilon)$，且对每个 $\\varepsilon$ 都存在达到该值的可行选择。",
+          "title": "测量不精确时两量子比特可分态的锐利 CHSH 界",
+          "value": "确定两量子比特 CHSH 纠缠见证量在每个共同校准误差上界下的可分态精确阈值，并证明该阈值可以达到。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Simon Morelli",
+          "Hayata Yamasaki",
+          "Marcus Huber",
+          "Armin Tavakoli"
+        ],
+        "locator": "Page 2, Two-qubit systems, paragraph introducing the CHSH quantity and Eq. (6). Appendix B, page 6, Eqs. (B1)–(B6).",
+        "path": "README.md",
+        "prior_credit": "The paper constructs a separable model giving the candidate value and conjectures its optimality. Trureturing’s theorem The separable CHSH optimum is attained and optimal establishes both a universal upper bound and attainment.",
+        "revision": "52c4cab3ff7416122dc990a51ecc889d073065a7",
+        "sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9"
+      },
+      "state": "preparing",
+      "target_digest": "fcf66259048c01fe74aa8f06d2ce7779a167b39c8d112d0a8b6c5c77cb8b9e0f"
+    }
+  }
 }
