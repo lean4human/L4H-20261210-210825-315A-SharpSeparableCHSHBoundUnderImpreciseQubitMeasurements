@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both perfect calibration at zero and dimension-only calibration at one are within the quantifier.",
+      "clause": "common-inaccuracy",
+      "conclusion": "For every tolerance in that interval the target supplies both greatest-value attainment and a uniform upper bound.",
+      "definitions": "Set.Icc (0 : ℝ) 1 denotes the closed unit interval of the physical inaccuracy parameter.",
+      "dependencies": "Equation (3) states the fidelity lower bound and Appendix B applies one inaccuracy bound to all four measurements.",
+      "hypotheses": "The single epsilon is an upper bound on each device error, as expressed by the four lower fidelity constraints.",
+      "nonvacuity": "The exact Pauli choices satisfy all four calibration inequalities throughout the interval and a product density matrix is available.",
+      "quantifiers": "A universal real epsilon precedes the feasible set and bounds all four measurements at once.",
+      "scope_and_credit": "The common-tolerance convention is explicit in Morelli, Yamasaki, Huber and Tavakoli, arXiv:2202.13131v2, Appendix B.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Effects may have a zero eigenvalue. Projective Pauli measurements and unsharp binary measurements fit the same definition.",
+      "clause": "pauli-and-binary-observables",
+      "conclusion": "The feasible set includes all binary qubit POVMs represented by these effects, with subsequent calibration on each observable.",
+      "definitions": "The two literal matrices are Pauli X and Z. Binary means Hermitian with both I minus M and I plus M positive semidefinite.",
+      "dependencies": "The framework defines lab POVMs around Eqs. (1) and (2), and the text after Eq. (4) identifies the corresponding Hermitian contractions.",
+      "hypotheses": "Every lab observable satisfies the binary predicate, giving a pair of positive effects whose sum is the identity.",
+      "nonvacuity": "The Pauli matrices are Hermitian with eigenvalues plus and minus one, so both required semidefinite conditions hold for the ideal choices.",
+      "quantifiers": "The feasible tuple contains four independently chosen complex two-by-two matrices, two on each site.",
+      "scope_and_credit": "The paper fixes X and Z as the local targets on both sites in Appendix B. Its symmetric construction is one feasible choice.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower limit runs from two at zero to minus two at one. Equality is accepted in every calibration constraint.",
+      "clause": "four-calibrations",
+      "conclusion": "These constraints specify which tuple is admitted to the witness-value set at each common tolerance.",
+      "definitions": "The trace products pair A1 and B1 with X and A2 and B2 with Z. The real part gives the real trace used in the paper.",
+      "dependencies": "Equations (3) and (4) pass from outcome fidelity to trace calibration. Appendix B writes the four specialized instances in (B1) and (B2).",
+      "hypotheses": "All four traces are at least 2 minus 4 epsilon, reproducing Eq. (4) for dimension two and the common tolerance.",
+      "nonvacuity": "Choosing each lab observable equal to its own target produces trace two in all four constraints.",
+      "quantifiers": "For each fixed tolerance the four inequalities are conjuncts on the same tuple of lab observables.",
+      "scope_and_credit": "The original paper gives the fidelity convention and all four pairings. The same bound allows individual actual errors below it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The convex hull includes single products, pure product states and mixtures with zero weights.",
+      "clause": "separable-states",
+      "conclusion": "The universal upper bound covers all separable mixtures. Attainment may use any member of the same convex hull.",
+      "definitions": "A state is in the real convex hull of Kronecker products of positive semidefinite complex qubit matrices of trace one.",
+      "dependencies": "The paper optimizes over separable states. The finite-dimensional tensor-product density-matrix description gives their convex hull in Lean.",
+      "hypotheses": "Positivity and unit trace are required of each factor, and the bipartite matrix is indexed by the two qubit indices on each side.",
+      "nonvacuity": "The two computational-basis rank-one density matrices, for example, can be chosen as the two product factors.",
+      "quantifiers": "The bipartite state ranges over the entire separable set. Each product generator has two independently chosen qubit factors.",
+      "scope_and_credit": "Appendix B supplies a product example for the candidate value while the main conjecture asks for the optimum over separable states.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same signed witness applies at perfect calibration, at the switch and throughout the constant branch.",
+      "clause": "signed-chsh-witness",
+      "conclusion": "Each feasible score w is identified with this signed real expectation, with the minus sign on the A2 and B2 term.",
+      "definitions": "Its operator is A1 tensor B1 plus A1 tensor B2 plus A2 tensor B1 minus A2 tensor B2, followed by the trace against rho.",
+      "dependencies": "The Born-rule trace is Eq. (1) and the expansion into four signed correlations is printed in Appendix B, Eq. (B3).",
+      "hypotheses": "Each Kronecker product acts on the joint two-qubit space. Hermiticity of state and observables makes the trace expectation real.",
+      "nonvacuity": "Every feasible product state and observable tuple supplies a real witness value by evaluation of the trace.",
+      "quantifiers": "The witness is a real function of the joint state and the four measurements in the feasible tuple.",
+      "scope_and_credit": "The conjecture treats the signed CHSH quantity of the original authors in the specified Pauli calibration convention.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At zero the value is the square root of two. At the cutoff the two summands are one each, and at one the constant value is two.",
+      "clause": "piecewise-candidate",
+      "conclusion": "The greatest-element candidate is exactly the number in Eq. (6) and Appendix B Eq. (B6), including the constant value two past the cutoff.",
+      "definitions": "The cutoff is one half minus one over twice the square root of two. The first branch has the two indicated radical terms and the second branch is two.",
+      "dependencies": "The main CHSH paragraph and Appendix B fix the formula, its cutoff and the complementary constant branch.",
+      "hypotheses": "The closed small-error branch uses epsilon at most the cutoff. Its first radicand is nonnegative and the second is at least one at those inputs.",
+      "nonvacuity": "The cutoff lies strictly inside the unit interval, so both branches describe tolerances present in the conjecture.",
+      "quantifiers": "The candidate is evaluated for every real tolerance in the closed unit interval, with the case test inside the value definition.",
+      "scope_and_credit": "The four original authors supplied the candidate and an attaining model. Trureturing later proved its optimality for the full feasible set.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal inequality includes the endpoint with perfect calibration, the included cutoff and all of the upper branch to tolerance one.",
+      "clause": "universal-upper-bound",
+      "conclusion": "Every feasible score is at most the candidate value. This is the optimality direction conjectured in the paper.",
+      "definitions": "IsGreatest includes the upper-bound condition for the set of witness values generated by the existential state and observable tuple.",
+      "dependencies": "The membership condition uses the full binary POVM and separability definitions. Trureturing result proves the upper-bound conjunct.",
+      "hypotheses": "Membership of an arbitrary value requires a separable state, four admissible observables and equality with their signed witness.",
+      "nonvacuity": "Each tolerance admits the ideal Pauli tuple and a separable product state, so the universal inequality has feasible instances.",
+      "quantifiers": "After fixing any permitted epsilon, the greatest-element property compares the candidate with every member of the feasible-value set.",
+      "scope_and_credit": "Page 2 gives the original optimality conjecture. Blueprint Theorem 1.5 records the later Trureturing proof of this full direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The small-branch existence includes zero and the cutoff. The large-branch existence covers the strict complement through one.",
+      "clause": "attainment",
+      "conclusion": "Some feasible tuple attains the exact candidate for each tolerance, making it a maximum of the attainable scores.",
+      "definitions": "The membership part of IsGreatest substitutes value epsilon for w in the existential set comprehension.",
+      "dependencies": "Appendix B Eqs. (B4) to (B6) describe the attaining construction. Trureturing result proves the existential conjunct of the frozen goal.",
+      "hypotheses": "The attaining joint state must be separable and all four attaining observables must satisfy the same binary and calibration conditions.",
+      "nonvacuity": "Appendix B gives a separable construction. The fixed result supplies membership via two attainment lemmas covering the entire interval.",
+      "quantifiers": "For each permitted epsilon, greatestness includes existence of a tuple whose measured value equals the candidate.",
+      "scope_and_credit": "This retains the original paper’s feasible-value contribution alongside the later proof of exact greatestness by Trureturing.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c955eba2f61ad11f9d8b63e1627153cf1ad3149d865376cc8927db3d46f4cec1",
+  "repository": "lean4human/L4H-20261210-210825-315A-SharpSeparableCHSHBoundUnderImpreciseQubitMeasurements",
+  "reviewer_operation": "site-review-sAVGwkUebDy1riWv9t2tYXKay_jVTkW3VM-rFojeR70",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen text and Lean target cover the original page 2 conjecture and its complete feasible model from Appendix B. The common closed tolerance, Pauli targets, binary POVMs, four calibrations, separable state space, signed witness, complete candidate formula, universal bound and existence of a maximizer are each represented. The source paper supplied the candidate and construction. Blueprint Theorem 1.5 and the pinned Trureturing result supply the later full proof.",
+  "source_digest": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9",
+  "target_id": "proposition"
+}

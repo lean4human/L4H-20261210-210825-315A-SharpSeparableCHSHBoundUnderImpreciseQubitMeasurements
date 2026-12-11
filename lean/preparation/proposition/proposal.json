@@ -1,0 +1,120 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For every common inaccuracy bound $\\varepsilon\\in[0,1]$",
+      "id": "common-inaccuracy",
+      "lean_fragment": "  ∀ ε ∈ Set.Icc (0 : ℝ) 1,\n    IsGreatest {w : ℝ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "On each qubit the target observables are the Pauli matrices $X=\\begin{pmatrix}0&1\\\\1&0\\end{pmatrix}$ and $Z=\\begin{pmatrix}1&0\\\\0&-1\\end{pmatrix}$, in that order. The lab observables $A_1,A_2$ on the first qubit and $B_1,B_2$ on the second are Hermitian $2\\times2$ complex matrices. Each lab observable $M$ must have $I-M$ and $I+M$ positive semidefinite, so its two measurement effects are $(I+M)/2$ and $(I-M)/2$.",
+      "id": "pauli-and-binary-observables",
+      "lean_fragment": "  let X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  let binary (A : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n    A.IsHermitian ∧ (1 - A).PosSemidef ∧ (1 + A).PosSemidef",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The four calibration inequalities are\n\n$$\n\\begin{aligned}\n\\operatorname{Re}\\operatorname{tr}(A_1X)&\\ge 2-4\\varepsilon,&\n\\operatorname{Re}\\operatorname{tr}(A_2Z)&\\ge 2-4\\varepsilon,\\\\\n\\operatorname{Re}\\operatorname{tr}(B_1X)&\\ge 2-4\\varepsilon,&\n\\operatorname{Re}\\operatorname{tr}(B_2Z)&\\ge 2-4\\varepsilon.\n\\end{aligned}\n$$",
+      "id": "four-calibrations",
+      "lean_fragment": "  let admissible (ε : ℝ) (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n    binary a₁ ∧ binary a₂ ∧ binary b₁ ∧ binary b₂ ∧\n    2 - 4 * ε ≤ (trace (a₁ * X)).re ∧\n    2 - 4 * ε ≤ (trace (a₂ * Z)).re ∧\n    2 - 4 * ε ≤ (trace (b₁ * X)).re ∧\n    2 - 4 * ε ≤ (trace (b₂ * Z)).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The state $\\rho$ belongs to the real convex hull of product matrices $\\sigma\\otimes\\tau$, where $\\sigma$ and $\\tau$ are positive semidefinite $2\\times2$ complex matrices of trace one.",
+      "id": "separable-states",
+      "lean_fragment": "  let separable (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n    ρ ∈ convexHull ℝ {σ | ∃ (ρ₁ ρ₂ : Matrix (Fin 2) (Fin 2) ℂ),\n      ρ₁.PosSemidef ∧ ρ₁.trace = 1 ∧ ρ₂.PosSemidef ∧ ρ₂.trace = 1 ∧\n      σ = Matrix.kroneckerMap (· * ·) ρ₁ ρ₂}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The CHSH witness is\n\n$$\nW(\\rho;A_1,A_2,B_1,B_2)\n=\\operatorname{Re}\\operatorname{tr}\\!\\left[\\rho\\left(\nA_1\\otimes B_1+A_1\\otimes B_2+A_2\\otimes B_1-A_2\\otimes B_2\n\\right)\\right].\n$$",
+      "id": "signed-chsh-witness",
+      "lean_fragment": "  let witness (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n    (trace (ρ * (a₁ ⊗ₖ b₁ + a₁ ⊗ₖ b₂ + a₂ ⊗ₖ b₁ - a₂ ⊗ₖ b₂))).re",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\n\\begin{aligned}\n\\varepsilon_0 &= \\tfrac12-\\tfrac{1}{2\\sqrt2},\\\\\nV(\\varepsilon)&=\n\\begin{cases}\n4(1-2\\varepsilon)\\sqrt{\\varepsilon(1-\\varepsilon)}\n+\\sqrt{2-16\\varepsilon(1-\\varepsilon)(1-2\\varepsilon)^2}, & \\varepsilon\\le \\varepsilon_0,\\\\\n2, & \\varepsilon>\\varepsilon_0.\n\\end{cases}\n\\end{aligned}\n$$",
+      "id": "piecewise-candidate",
+      "lean_fragment": "  let value (ε : ℝ) : ℝ :=\n    if ε ≤ 1 / 2 - 1 / (2 * Real.sqrt 2) then\n      4 * (1 - 2 * ε) * Real.sqrt (ε * (1 - ε)) +\n        Real.sqrt (2 - 16 * ε * (1 - ε) * (1 - 2 * ε) ^ 2)\n    else 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Thus every feasible choice gives a value at most $V(\\varepsilon)$",
+      "id": "universal-upper-bound",
+      "lean_fragment": "  ∀ ε ∈ Set.Icc (0 : ℝ) 1,\n    IsGreatest {w : ℝ | ∃ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ), separable ρ ∧\n        admissible ε a₁ a₂ b₁ b₂ ∧ w = witness ρ a₁ a₂ b₁ b₂} (value ε)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for each $\\varepsilon$ there is a feasible choice attaining it.",
+      "id": "attainment",
+      "lean_fragment": "  ∀ ε ∈ Set.Icc (0 : ℝ) 1,\n    IsGreatest {w : ℝ | ∃ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ), separable ρ ∧\n        admissible ε a₁ a₂ b₁ b₂ ∧ w = witness ρ a₁ a₂ b₁ b₂} (value ε)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-52c4cab3ff7416122dc990a51ecc889d073065a7",
+  "reading": {
+    "en": {
+      "contribution": "The target fixes the attainable values of the signed CHSH witness over all separable two-qubit states and four calibrated binary observables. It asks for a sharp upper bound with attainment for each common tolerance.",
+      "credit": "Simon Morelli, Hayata Yamasaki, Marcus Huber and Armin Tavakoli stated the conjecture and gave the candidate construction in 2022. Trureturing subsequently proved the full greatest-value statement in Blueprint Theorem 1.5.",
+      "motivation": "Calibration errors can raise the separable value of the CHSH witness even at small tolerances. The exact limit determines which two-qubit scores still certify entanglement under the specified measurement model.",
+      "statement": "For every common inaccuracy bound $\\varepsilon\\in[0,1]$, show that the greatest value of $W(\\rho;A_1,A_2,B_1,B_2)$ over separable two-qubit states and admissible observables is $V(\\varepsilon)$, where\n\n$$\n\\begin{aligned}\n\\varepsilon_0 &= \\tfrac12-\\tfrac{1}{2\\sqrt2},\\\\\nV(\\varepsilon)&=\n\\begin{cases}\n4(1-2\\varepsilon)\\sqrt{\\varepsilon(1-\\varepsilon)}\n+\\sqrt{2-16\\varepsilon(1-\\varepsilon)(1-2\\varepsilon)^2}, & \\varepsilon\\le \\varepsilon_0,\\\\\n2, & \\varepsilon>\\varepsilon_0.\n\\end{cases}\n\\end{aligned}\n$$\n\nThus every feasible choice gives a value at most $V(\\varepsilon)$, and for each $\\varepsilon$ there is a feasible choice attaining it.",
+      "title": "Sharp separable CHSH bound under imprecise qubit measurements"
+    },
+    "zh": {
+      "contribution": "冻结命题对可分两量子比特态和四个满足校准限制的二元观测量求带符号 CHSH 见证值的最大值，并要求每个共同误差上界对应的最大值确能达到。",
+      "credit": "Simon Morelli、Hayata Yamasaki、Marcus Huber 和 Armin Tavakoli 在 2022 年给出可分模型及候选值并提出最优性猜想。Trureturing 后来的 Blueprint 定理 1.5 证明了完整的最大值断言。",
+      "motivation": "即使校准误差很小，两量子比特可分态也可能给出更高的 CHSH 见证值。精确阈值决定在给定测量模型下哪些观测值足以认证纠缠。",
+      "statement": "设四个测量共用不精确度上界 $\\varepsilon\\in[0,1]$。证明对每个这样的 $\\varepsilon$，在所有可分的两量子比特态和满足校准条件的观测量上，$W(\\rho;A_1,A_2,B_1,B_2)$ 的最大值为 $V(\\varepsilon)$，其中\n\n$$\n\\begin{aligned}\n\\varepsilon_0 &= \\tfrac12-\\tfrac{1}{2\\sqrt2},\\\\\nV(\\varepsilon)&=\n\\begin{cases}\n4(1-2\\varepsilon)\\sqrt{\\varepsilon(1-\\varepsilon)}\n+\\sqrt{2-16\\varepsilon(1-\\varepsilon)(1-2\\varepsilon)^2}, & \\varepsilon\\le \\varepsilon_0,\\\\\n2, & \\varepsilon>\\varepsilon_0.\n\\end{cases}\n\\end{aligned}\n$$\n\n也就是说，每组可行选择的见证值均不超过 $V(\\varepsilon)$，且对每个 $\\varepsilon$ 都存在达到该值的可行选择。",
+      "title": "测量不精确时两量子比特可分态的锐利 CHSH 界"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-210825-315A-SharpSeparableCHSHBoundUnderImpreciseQubitMeasurements",
+  "review_scope": {
+    "boundary_cases": "The closed tolerance interval includes zero and one. The lower formula includes the cutoff, where its value is two, and the constant branch covers larger tolerances.",
+    "correspondence": {
+      "conclusion": "For each tolerance the source’s piecewise candidate is a greatest element of the set of feasible signed CHSH expectations.",
+      "correspondence": "Each matrix and inequality is explicit in Target.lean. The trace expands to (B3), the value reproduces (6) and (B6), and IsGreatest gives both optimality and attainment.",
+      "definitions": "The Pauli matrices fix the calibration targets, the binary predicate specifies two-outcome POVMs, and the real convex hull of product density matrices gives the separable state space.",
+      "hypotheses": "A common real tolerance in the closed unit interval gives all four lower trace constraints from (B1) and (B2) for Hermitian qubit contractions.",
+      "reviewer": "site-review-sAVGwkUebDy1riWv9t2tYXKay_jVTkW3VM-rFojeR70",
+      "scope": "The target covers the entire original two-qubit CHSH conjecture for a common upper error bound. The independent witness and dimension questions in the paper have their own coordinates.",
+      "source_statement": "Morelli, Yamasaki, Huber and Tavakoli, arXiv:2202.13131v2, page 2 CHSH paragraph and Eq. (6), with the feasible model of Appendix B on page 6."
+    },
+    "dependencies": "The correspondence uses the paper’s binary fidelity model in (2) through (4) and the specialized Appendix B. The frozen statement uses Mathlib matrix, real convex hull and order definitions.",
+    "domains": "Scalars epsilon and w are real. The lab observables and local density matrices are complex two-by-two matrices, and the joint state acts on the tensor product of the two qubit spaces.",
+    "nonvacuity": "Every tolerance permits the ideal Pauli tuple with a product density matrix, and the greatest-element assertion explicitly requires a feasible tuple realizing the candidate.",
+    "preparer": "site-publication-52c4cab3ff7416122dc990a51ecc889d073065a7",
+    "reviewer": "site-review-sAVGwkUebDy1riWv9t2tYXKay_jVTkW3VM-rFojeR70",
+    "source_sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9",
+    "target_digest": "fcf66259048c01fe74aa8f06d2ce7779a167b39c8d112d0a8b6c5c77cb8b9e0f"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Simon Morelli",
+      "Hayata Yamasaki",
+      "Marcus Huber",
+      "Armin Tavakoli"
+    ],
+    "locator": "Page 2, Two-qubit systems, paragraph introducing the CHSH quantity and Eq. (6). Appendix B, page 6, Eqs. (B1)–(B6).",
+    "path": "README.md",
+    "prior_credit": "The paper constructs a separable model giving the candidate value and conjectures its optimality. Trureturing’s theorem The separable CHSH optimum is attained and optimal establishes both a universal upper bound and attainment.",
+    "revision": "52c4cab3ff7416122dc990a51ecc889d073065a7",
+    "sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9"
+  },
+  "source_digest": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9",
+  "sources": {
+    "README.md": {
+      "sha256": "93c2ac6e7b727c7a530ee58f6915f08db6d0288e909c3c6d556789e048b5ddb9"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen Matrix\nopen scoped ComplexOrder Kronecker\n\ndef wishpool_target_prop : Prop :=\n  let X : Matrix (Fin 2) (Fin 2) ℂ := !![0, 1; 1, 0]\n  let Z : Matrix (Fin 2) (Fin 2) ℂ := !![1, 0; 0, -1]\n  let binary (A : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n    A.IsHermitian ∧ (1 - A).PosSemidef ∧ (1 + A).PosSemidef\n  let separable (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ) : Prop :=\n    ρ ∈ convexHull ℝ {σ | ∃ (ρ₁ ρ₂ : Matrix (Fin 2) (Fin 2) ℂ),\n      ρ₁.PosSemidef ∧ ρ₁.trace = 1 ∧ ρ₂.PosSemidef ∧ ρ₂.trace = 1 ∧\n      σ = Matrix.kroneckerMap (· * ·) ρ₁ ρ₂}\n  let admissible (ε : ℝ) (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ) : Prop :=\n    binary a₁ ∧ binary a₂ ∧ binary b₁ ∧ binary b₂ ∧\n    2 - 4 * ε ≤ (trace (a₁ * X)).re ∧\n    2 - 4 * ε ≤ (trace (a₂ * Z)).re ∧\n    2 - 4 * ε ≤ (trace (b₁ * X)).re ∧\n    2 - 4 * ε ≤ (trace (b₂ * Z)).re\n  let witness (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ) : ℝ :=\n    (trace (ρ * (a₁ ⊗ₖ b₁ + a₁ ⊗ₖ b₂ + a₂ ⊗ₖ b₁ - a₂ ⊗ₖ b₂))).re\n  let value (ε : ℝ) : ℝ :=\n    if ε ≤ 1 / 2 - 1 / (2 * Real.sqrt 2) then\n      4 * (1 - 2 * ε) * Real.sqrt (ε * (1 - ε)) +\n        Real.sqrt (2 - 16 * ε * (1 - ε) * (1 - 2 * ε) ^ 2)\n    else 2\n  ∀ ε ∈ Set.Icc (0 : ℝ) 1,\n    IsGreatest {w : ℝ | ∃ (ρ : Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ)\n      (a₁ a₂ b₁ b₂ : Matrix (Fin 2) (Fin 2) ℂ), separable ρ ∧\n        admissible ε a₁ a₂ b₁ b₂ ∧ w = witness ρ a₁ a₂ b₁ b₂} (value ε)\n",
+    "state": "preparing",
+    "target_digest": "fcf66259048c01fe74aa8f06d2ce7779a167b39c8d112d0a8b6c5c77cb8b9e0f"
+  },
+  "target_id": "proposition"
+}
